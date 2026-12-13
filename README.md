@@ -1,5 +1,7 @@
 # 普通完整标记 BLP：自然截断良序的 Lean 形式化
 
+[中文](README.md) | [English](README.en.md)
+
 主稿 `full_marked_blp_natural_cutoff_wellorder.md` 的定理 4.1、5.1 已完成。
 本项目采用主稿改造后的普通 E/M_star 生成系统；BLP 原仓库仅作为原型参考。
 
