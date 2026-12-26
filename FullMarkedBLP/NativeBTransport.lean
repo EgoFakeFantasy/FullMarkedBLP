@@ -17,10 +17,10 @@ theorem native_b_shift {a b : Pattern}
     obtain ⟨bottom, atBottom⟩ := rowAt_exists (a := b) bounds.1 (by omega)
     have result := native_bottom_b_eq valid hr birth atBottom hb
     simpa only [shiftAfter, show ¬ r < r by omega, show ¬ r < v by omega,
-      if_false, atBottom, Option.bind_some] using result
+      ite_false, atBottom, Option.bind_some] using result
   · by_cases before : i < r
     · have fixed := native_prefix_rowAt birth before
-      simp only [shiftAfter, show ¬ r < i by omega, show ¬ r < v by omega, if_false,
+      simp only [shiftAfter, show ¬ r < i by omega, show ¬ r < v by omega, ite_false,
         fixed, hr, Option.bind_some, hb]
     · have after : r < i := by omega
       rw [show shiftAfter r sources.length i = i + sources.length by simp [shiftAfter, after],

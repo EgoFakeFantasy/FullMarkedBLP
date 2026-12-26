@@ -5,7 +5,7 @@ namespace FullMarkedBLP
 /-- In a terminating relation whose immediate branches are nested by
 reachability, every pair of descendants is comparable by reachability.
 This induction does not presume injectivity of any comparison key. -/
-theorem accessible_descendants_comparable {alpha : Sort u} {r : alpha → alpha → Prop}
+theorem accessible_descendants_comparable {alpha : Type u} {r : alpha → alpha → Prop}
     (branches : ∀ a x y, r a x → r a y →
       Relation.ReflTransGen r x y ∨ Relation.ReflTransGen r y x)
     {root : alpha} (accessible : Acc (fun child parent => r parent child) root) :

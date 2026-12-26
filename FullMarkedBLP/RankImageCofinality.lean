@@ -23,7 +23,7 @@ theorem rankHierarchy_subset_image {lambda : Ordinal.{u}} (hl : Order.IsSuccLimi
   rw [← rankElementary_powerset hl j (rankHierarchy lower)] at powerMember
   let next : OrdinalDomain lambda := ⟨Order.succ beta, hl.succ_lt lower.property⟩
   have nextEq : rankHierarchy next = rankPowerset hl (rankHierarchy lower) :=
-    Subtype.ext (ZFSet.vonNeumann_succ beta)
+    Subtype.ext (ZFSet.vonNeumann_add_one beta)
   rw [← nextEq] at powerMember
   have nextLe : next.val ≤ level.val := Order.succ_le_of_lt less
   have levels : (rankHierarchy next).val ⊆ (rankHierarchy level).val := ZFSet.vonNeumann_subset_of_le nextLe

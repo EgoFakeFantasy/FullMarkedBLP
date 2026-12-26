@@ -26,9 +26,9 @@ theorem scanReach_record_origin_prefix {initial a : Pattern} {rec : Records} {r 
       intro i hi
       exact (scan_step_prefix_rowAt hn (by omega)).trans (unchanged i hi)
     by_cases empty : ss = []
-    · simp only [empty, List.isEmpty_nil, if_true] at hm
+    · simp only [empty, List.isEmpty_nil, ite_true] at hm
       exact keep hm
-    · simp only [List.isEmpty_iff, empty, if_false] at hm
+    · simp only [List.isEmpty_iff, empty, ite_false] at hm
       rcases List.mem_cons.mp hm with eq | member
       · obtain ⟨rfl, rfl⟩ := Prod.mk.inj eq
         exact ⟨before, after, history, previous, hb, hn, fun _ _ => rfl⟩

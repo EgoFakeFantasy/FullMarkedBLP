@@ -34,7 +34,7 @@ theorem rankCriticalPoint_hierarchy_card_lt {lambda : Ordinal.{u}}
     (alpha : OrdinalDomain lambda) (below : alpha < critical) :
     (rankHierarchy alpha).val.card < critical.val.card := by
   apply rankCriticalPoint_low_rank_card_lt hl cp
-  simpa only [rankHierarchy, ZFSet.rank_vonNeumann] using below
+  simpa only [rankHierarchy, ZFSet.rank_vonNeumann] using! below
 
 theorem rankCriticalSequence_hierarchy_card_lt {lambda : Ordinal.{u}}
     (hl : Order.IsSuccLimit lambda) {j : RankElementaryEmbedding lambda}

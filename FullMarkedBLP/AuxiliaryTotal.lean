@@ -55,7 +55,7 @@ theorem auxiliaryStep_total {a : Pattern} {anchor : Nat}
   have hlast : extended.getLast? = some aux := by simp [extended]
   have hsize : ¬extended.length ≤ 2 := by simp [extended]; omega
   unfold shortCopy
-  rw [if_neg hsize, hlast]
+  rw [ite_eq_right hsize, hlast]
   dsimp only [Bind.bind, Option.bind]
   rw [haux]
   dsimp only [Bind.bind, Option.bind]

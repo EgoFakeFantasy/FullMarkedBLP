@@ -53,7 +53,7 @@ theorem shortCopy_sat_scanFuel_skip {a b : Pattern}
     simp only [scanFuel, show ¬b.length < cursor by omega, ↓reduceIte,
       completeFrozenMarks_empty, hnative]
     have hh := ih (cursor := cursor + 1) (by omega) (by omega)
-    simpa only [show cursor + 1 + steps = cursor + (steps + 1) by omega] using hh
+    simpa only [show cursor + 1 + steps = cursor + (steps + 1) by omega] using! hh
 
 end FullMarkedBLP
 

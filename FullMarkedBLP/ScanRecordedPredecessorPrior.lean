@@ -26,9 +26,9 @@ theorem scanReach_record_predecessor_prior {initial a : Pattern} {rec : Records}
       simpa only [predecessor, scan_step_prefix_rowAt hn
         (by omega : terminal + ((sources.filter (· < x)).length + 1) < owner)] using edge
     by_cases hs : ss = []
-    · simp only [hs, List.isEmpty_nil, if_true] at hm
+    · simp only [hs, List.isEmpty_nil, ite_true] at hm
       exact keep hm
-    · simp only [List.isEmpty_iff, hs, if_false] at hm
+    · simp only [List.isEmpty_iff, hs, ite_false] at hm
       rcases List.mem_cons.mp hm with he | hold
       · obtain ⟨rfl, rfl⟩ := Prod.mk.inj he
         exact native_source_predecessor (entrances before history terminal previous (by omega)) hn hx

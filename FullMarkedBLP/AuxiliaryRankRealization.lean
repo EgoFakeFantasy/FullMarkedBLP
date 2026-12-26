@@ -127,7 +127,7 @@ theorem rankRowRealization_auxiliary_append {lambda : Ordinal.{u}}
         have words := evalWord_reindex
           (fun i => (embedding i : RankDomain lambda → RankDomain lambda))
           (fun i => (auxiliaryEmbeddingValues embedding aux a.length i : RankDomain lambda → RankDomain lambda))
-          id xs.dropLast (fun v hv => by dsimp only; rw [factors v hv]) z
+          id xs.dropLast (fun v hv => by rw [factors v hv]) z
         simp only [List.map_id] at words
         rw [words]
         exact hw x z hx hz

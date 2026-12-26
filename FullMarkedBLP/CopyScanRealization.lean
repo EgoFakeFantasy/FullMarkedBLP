@@ -18,8 +18,8 @@ theorem shortCopy_scan_realization {lambda : Ordinal.{u}} (hl : Order.IsSuccLimi
       ∀ done y suffix, row.marks = done ++ y :: suffix →
         CompletionEventGeometry (done.foldl (fun current z => completeMark current rec r z) a)
           rec r y theta embedding := by
-  induction r using Nat.strong_induction_on generalizing a rec theta embedding with
-  | h r ih =>
+  induction r using Nat.strongRecOn generalizing a rec theta embedding with
+  | ind r ih =>
     have verified : ScanPriorVerifiedEvents copied initialTheta initialEmbedding r := by
       intro before history owner oldTheta oldEmbedding prior earlier
       have result := ih owner earlier prior

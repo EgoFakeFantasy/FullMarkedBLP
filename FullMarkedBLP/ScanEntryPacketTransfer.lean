@@ -38,7 +38,7 @@ theorem scanRankReach_entry_packet_transfer {lambda : Ordinal.{u}} {initial a : 
     have hw := evalWord_reindex
       (fun v => (initialEmbedding v : RankDomain lambda → RankDomain lambda))
       (fun v => (embedding v : RankDomain lambda → RankDomain lambda)) phi (front ++ [i])
-      (fun v _ => by dsimp only; rw [(holds v).2]) z
+      (fun v _ => by rw [(holds v).2]) z
     simpa only [List.map_append, List.map_cons, List.map_nil, he] using hw
   have hcurrent : rankCutoffAgreement delta.val
       (rankWordEmbedding embedding (front.map phi ++ [terminal])) (embedding (phi owner)) := by

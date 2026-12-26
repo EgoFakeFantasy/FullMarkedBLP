@@ -126,6 +126,7 @@ theorem rankTruthMatrix_realize {lambda : Ordinal.{u}} (hl : Order.IsSuccLimit l
       rankFormulaValidAssignment_realize_raw hl, rankFormulaTupleMem_realize hl,
       rankFormulaTruthHolds_realize hl, rankFormulaGraphApplies_realize, rankMapTriple,
       rankTableHolds, Fin.snoc]
+    rfl
   have hm : rankTruthMemberMatrix.Realize (fun _ => truth) books ↔
       ∀ code assignment i j x y, rankAssignmentAtCode hl (books 0) code assignment →
         rankTableHolds hl (books 3) ![code, i, j] →
@@ -135,6 +136,7 @@ theorem rankTruthMatrix_realize {lambda : Ordinal.{u}} (hl : Order.IsSuccLimit l
       rankFormulaValidAssignment_realize_raw hl, rankFormulaTupleMem_realize hl,
       rankFormulaTruthHolds_realize hl, rankFormulaGraphApplies_realize, rankMapTriple,
       rankTableHolds, Fin.snoc]
+    rfl
   have hi : rankTruthImpMatrix.Realize (fun _ => truth) books ↔
       ∀ code assignment p q, rankAssignmentAtCode hl (books 0) code assignment →
         rankTableHolds hl (books 4) ![code, p, q] →
@@ -143,6 +145,7 @@ theorem rankTruthMatrix_realize {lambda : Ordinal.{u}} (hl : Order.IsSuccLimit l
     simp [rankTruthImpMatrix, RankPredicateFormula.Realize, RankPredicateFormula.realize_iff,
       rankFormulaValidAssignment_realize_raw hl, rankFormulaTupleMem_realize hl,
       rankFormulaTruthHolds_realize hl, rankMapTriple, rankTableHolds, Fin.snoc]
+    rfl
   have ha : rankTruthAllMatrix.Realize (fun _ => truth) books ↔
       ∀ code assignment p arity, rankTableHolds hl (books 0) ![code, arity] →
         (∃ range, rankIsFunction assignment arity range) → rankTableHolds hl (books 5) ![code, p] →
@@ -151,6 +154,7 @@ theorem rankTruthMatrix_realize {lambda : Ordinal.{u}} (hl : Order.IsSuccLimit l
     simp [rankTruthAllMatrix, RankPredicateFormula.Realize, RankPredicateFormula.realize_iff,
       rankFormulaAssignment_realize, rankFormulaTupleMem_realize hl, rankFormulaAppend_realize hl,
       rankFormulaTruthHolds_realize hl, rankMapPair, rankTableHolds, Fin.snoc]
+    rfl
   rw [rankTruthMatrix, RankPredicateFormula.realize_and, RankPredicateFormula.realize_and,
     RankPredicateFormula.realize_and, RankPredicateFormula.realize_and, hf, he, hm, hi, ha]
   exact ⟨fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩,

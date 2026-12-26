@@ -115,8 +115,8 @@ theorem rankAssignmentAtCode_iff {lambda : Ordinal.{u}} (hl : Order.IsSuccLimit 
       rankValidAssignment hl code assignment := by
   let values := ![rankSyntaxBooks hw 0, code, assignment]
   exact (rankFormulaValidAssignment_realize_raw hl (0 : Fin 3) 1 2
-    (fun _ : Fin 0 => Set.univ) values).symm.trans
-      (rankFormulaValidAssignment_realize hl hw 0 1 2 (fun _ : Fin 0 => Set.univ) values rfl)
+    Fin.elim0 values).symm.trans
+      (rankFormulaValidAssignment_realize hl hw 0 1 2 Fin.elim0 values rfl)
 
 theorem rankValidAssignment_formula_iff {lambda : Ordinal.{u}} (hl : Order.IsSuccLimit lambda)
     {n : Nat} (phi : RankPredicateFormula 0 n) (assignment : RankDomain lambda) :

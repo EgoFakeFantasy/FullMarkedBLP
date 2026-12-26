@@ -133,6 +133,6 @@ theorem rankAssignment_decode {lambda : Ordinal.{u}} (hl : Order.IsSuccLimit lam
   apply zfFunctionGraph_congr
   intro a
   change (decoded (finZFSetEquiv n ((finZFSetEquiv n).symm a))).val = (decoded a).val
-  rw [Equiv.apply_symm_apply]
+  exact congrArg (fun i => (decoded i).val) ((finZFSetEquiv n).apply_symm_apply a)
 
 end FullMarkedBLP

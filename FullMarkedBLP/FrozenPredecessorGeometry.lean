@@ -79,7 +79,7 @@ theorem frozen_fold_coreValid {lambda : Ordinal.{u}} {a : Pattern}
     apply ih (completionEvent_coreValid (events [] y rest rfl))
     intro processed next suffix he
     have event := events (y :: processed) next suffix (by simp only [List.cons_append, he])
-    simpa only [List.foldl_cons] using event
+    simpa only [List.foldl_cons] using! event
 
 /-- Actual frozen completion supplies both local scan-geometry conclusions. -/
 theorem completeFrozenMarks_event_geometry {lambda : Ordinal.{u}} {a : Pattern}

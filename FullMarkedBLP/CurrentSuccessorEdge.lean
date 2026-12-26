@@ -24,6 +24,6 @@ theorem realized_successor_edge {lambda : Ordinal.{u}} {a : Pattern}
   have hroom := Row.step_lt_length hv.2.2.2
   obtain ⟨e, he⟩ := fromRight_exists (xs := row.core) (k := row.step) hv.2.2.2.1 hroom.le
   have heq := row_e_eq_successor_of_mem hv hp he hm
-  exact realizesEdges_e hv (h.edges r row hr) (by simpa only [heq] using he)
+  exact realizesEdges_e hv (h.edges r row hr) (by simpa only [heq] using! he)
 
 end FullMarkedBLP

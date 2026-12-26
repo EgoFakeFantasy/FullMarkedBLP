@@ -19,7 +19,7 @@ theorem native_unexpanded_endpoint_shift {a b : Pattern}
     simpa [shiftAfter, hr] using he
   · have ne : i ≠ r := unexpanded.resolve_right empty
     by_cases later : r < i
-    · simp only [shiftAfter, later, if_true]
+    · simp only [shiftAfter, later, ite_true]
       rw [native_suffix_rowAt birth later, hr]
       simp only [Option.map_some, Option.bind_some, shifted_row_e, he, Option.map_some]
       rfl

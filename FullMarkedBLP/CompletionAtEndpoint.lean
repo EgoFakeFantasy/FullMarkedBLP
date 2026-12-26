@@ -56,7 +56,7 @@ theorem completionEvent_b_at_b {lambda : Ordinal.{u}} {a : Pattern}
     rankRealization_completion_geometry event.1 hr hp hk hy hnext bounds gap beforeOwner packet
   have eq := completeMarkRow_b_at_b (event.1.valid r row hr) hb ho hw
     (fun x hx => (below x hx).le.trans hpy) beforeOwner
-  simpa only [eq] using hw
+  simpa only [eq] using! hw
 end FullMarkedBLP
 
 

@@ -35,7 +35,7 @@ The first copied row misses the parent's minimum, so its key decreases. A native
 
 ## Reproduction
 
-Install elan. Lean and Mathlib use v4.30.0.
+Install elan. Lean and Mathlib use v4.37.1.
 
 ```text
 git clone https://github.com/EgoFakeFantasy/FullMarkedBLP.git
@@ -47,9 +47,10 @@ lake exe cache get
 lake build
 lake env lean CheckMainTheorem.lean
 lake env lean Audit.lean
+python scripts/replay.py FullMarkedBLP
 ```
 
-`lean-toolchain` and `lake-manifest.json` pin the toolchain and dependency commits. The local cache stays out of Git. GitHub Actions uses [lean-action](https://github.com/leanprover/lean-action) for builds alongside gap scans, statement checks and audits.
+`lean-toolchain` and `lake-manifest.json` pin the toolchain and dependency commits. The local cache stays out of Git. GitHub Actions uses [lean-action](https://github.com/leanprover/lean-action) for builds alongside gap scans, statement checks and audits. The Python 3 script runs `leanchecker` on every module and sends the dependency closure of all project theorems, including private ones, to the independent Lean4Lean kernel.
 
 On 2026-09-10 the [build](build-latest.txt) completed 1,500 jobs. The [statement check](main-theorem-check.txt) unfolded the domain, key and reachability. The [audit](audit-latest.txt) covered 4,067 theorem constants including generated auxiliaries and found only `propext`, `Classical.choice` and `Quot.sound`. The scan found no `sorry`, `admit`, `unsafe`, `native_decide` or custom `axiom` or `constant`. The build reported no errors or panics.
 

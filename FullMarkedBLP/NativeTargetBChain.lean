@@ -27,7 +27,7 @@ theorem nativeBlockDown_short_targets (k : Nat) {base : Nat} {top : Row} {block 
     rw [hprev] at hv' he
     have hshape := (nativeLower_short_shape hv (by omega) hlen hl).2
     have hs := nativeLower_step hl
-    simp only [Bool.false_eq_true, if_false] at hs
+    simp only [Bool.false_eq_true, ite_false] at hs
     have kept := nativeLower_preserves_targets hv htarget (by omega) hl
     have earlierTargets := ih hv' hshape (by omega) (fun x hx hb => kept x hx (by omega)) he
     have hlens := nativeBlockDown_length he

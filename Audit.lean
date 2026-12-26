@@ -5,7 +5,7 @@ open Lean Elab Command in
 run_elab do
   let env ← getEnv
   let permitted : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let mut count := 0
+  let mut count : Nat := 0
   let mut used : Array Name := #[]
   for (name, info) in env.constants.toList do
     if (`FullMarkedBLP).isPrefixOf name && info.isTheorem then

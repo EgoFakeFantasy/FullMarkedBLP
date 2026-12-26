@@ -54,7 +54,7 @@ theorem scanRankReach_mark_endpoint_record_propagation {lambda : Ordinal.{u}} {i
   have room := Row.step_lt_length valid.2.2.2
   obtain ⟨e, he⟩ := fromRight_exists (xs := originalRow.core) (k := originalRow.step)
     valid.2.2.2.1 (by omega)
-  have mapped := endpoints transport j e (by simpa only [atOriginal, Option.bind_some] using he) noRecord
+  have mapped := endpoints transport j e (by simpa only [atOriginal, Option.bind_some] using! he) noRecord
   have equal : phi e = lower + 1 := by
     rw [same, jf, atCurrent] at mapped
     simpa only [Option.bind_some, endpoint, Option.some.injEq] using mapped.symm

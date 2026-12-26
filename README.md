@@ -45,7 +45,7 @@ theorem rankI2_full_marked_blp_natural_cutoff_wellorder (i2 : RankI2.{u}) :
 
 ## 验证与复现
 
-Lean 与 Mathlib：v4.30.0。安装 Lean 的 elan 工具链管理器后，首次获取：
+Lean 与 Mathlib：v4.37.1。安装 Lean 的 elan 工具链管理器后，首次获取：
 
 ```text
 git clone https://github.com/EgoFakeFantasy/FullMarkedBLP.git
@@ -59,12 +59,13 @@ lake exe cache get
 lake build
 lake env lean CheckMainTheorem.lean
 lake env lean Audit.lean
+python scripts/replay.py FullMarkedBLP
 ```
 
 `lean-toolchain` 固定 Lean 版本，`lake-manifest.json` 固定全部依赖提交。
 本机 `.lake` 缓存不随源码上传。GitHub Actions 使用
 [Lean 官方 lean-action](https://github.com/leanprover/lean-action) 构建项目，
-并扫描证明缺口、运行最终定理检查与公理依赖审计。
+并扫描证明缺口、运行最终定理检查与公理依赖审计。Python 3 脚本会用 `leanchecker` 逐模块回放，再将包括私有定理在内的全部项目定理及其依赖交给独立的 Lean4Lean 内核检查。
 
 2026-09-10 验收结果：
 

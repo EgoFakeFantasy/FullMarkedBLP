@@ -31,7 +31,7 @@ theorem completeFrozenMarks_b_final_mark {lambda : Ordinal.{u}} {a : Pattern}
   obtain ⟨w, hw⟩ := fromRight_exists (xs := mid.core) (k := 2) (by decide) validMid.2.1
   have same := frozen_fold_b_eq_of_marks_lt_b processed earlier prior hr atMid
     (h.valid r row hr) validMid hb hw
-  have midB : mid.b = some v := by simpa only [same] using hw
+  have midB : mid.b = some v := by simpa only [same] using! hw
   have lastEvent := events processed v [] splitMarks
   have atOut : rowAt (completeMark
       (processed.foldl (fun current y => completeMark current rec r y) a) rec r v) r = some out := by

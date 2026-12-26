@@ -12,7 +12,7 @@ theorem nativeSources_eligible_fuel {a : Pattern} {r p e : Nat} {row : Row}
   unfold nativeSources at hs
   rw [hr] at hs
   dsimp only [Bind.bind, Option.bind] at hs
-  rw [if_neg (by omega)] at hs
+  rw [ite_eq_right (by omega)] at hs
   rw [hp] at hs
   dsimp only [Bind.bind, Option.bind] at hs
   rw [he] at hs
@@ -36,7 +36,7 @@ theorem native_endpoint_parallel_packet {a b : Pattern}
   intro k hk hkt
   have hb : (rowAt a (base + top + 1)).bind Row.b = some (base + top) := by
     have hh := chain (top + 1) (by omega) (Nat.le_refl _)
-    simpa only [Nat.add_assoc, Nat.add_sub_cancel] using hh
+    simpa only [← Nat.add_assoc, Nat.add_sub_cancel] using hh
   have entered := nativeSourcesFuel_target_entry walk hb (by omega)
   have hp' : predecessor a r = some base := by simp [predecessor, hr, hp]
   have segment := fun j hj (hjt : j ≤ top) => chain j hj (by omega)

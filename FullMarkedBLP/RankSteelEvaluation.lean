@@ -125,8 +125,8 @@ theorem rankSteelEvaluationDomain_rank_lt {lambda : Ordinal.{u}} (hl : Order.IsS
   change (ZFSet.sep (fun p => ∃ value, RankSteelEvaluates k alpha p value)
     (ZFSet.prod (rankHierarchy alpha).val (rankHierarchy alpha).val)).rank < _
   apply rank_graph_lt_of_limit limit (x := (rankHierarchy alpha).val) (y := (rankHierarchy alpha).val)
-  · simpa only [rankHierarchy, ZFSet.rank_vonNeumann] using below
-  · simpa only [rankHierarchy, ZFSet.rank_vonNeumann] using below
+  · simpa only [rankHierarchy, ZFSet.rank_vonNeumann] using! below
+  · simpa only [rankHierarchy, ZFSet.rank_vonNeumann] using! below
   · exact fun _ h => (ZFSet.mem_sep.mp h).1
 
 /-- Steel's small-range bound is obtained from the actual partial evaluation

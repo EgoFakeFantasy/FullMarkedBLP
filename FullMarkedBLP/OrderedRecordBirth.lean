@@ -28,9 +28,9 @@ theorem scanReach_ordered_record_birth {initial a : Pattern} {rec : Records} {r 
       intro i hi
       exact (scan_step_prefix_rowAt hn (by omega)).trans (unchanged i hi)
     by_cases empty : ss = []
-    · simp only [empty, List.isEmpty_nil, if_true] at upperMem lowerMem
+    · simp only [empty, List.isEmpty_nil, ite_true] at upperMem lowerMem
       exact keep upperMem lowerMem
-    · simp only [List.isEmpty_iff, empty, if_false] at upperMem lowerMem
+    · simp only [List.isEmpty_iff, empty, ite_false] at upperMem lowerMem
       rcases List.mem_cons.mp upperMem with eq | up
       · obtain ⟨rfl, rfl⟩ := Prod.mk.inj eq
         have lo : (lower, lowerSources) ∈ history := by

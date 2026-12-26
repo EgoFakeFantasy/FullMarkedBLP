@@ -14,7 +14,7 @@ theorem nativeSourcesFuel_first_mem {a : Pattern} {p fuel u v : Nat} {sources : 
     dsimp only [Bind.bind, Option.bind] at h
     rw [hrv] at h
     dsimp only [Bind.bind, Option.bind] at h
-    rw [if_pos hp] at h
+    rw [ite_eq_left hp] at h
     obtain ⟨tail, _, he⟩ := Option.bind_eq_some_iff.mp h
     cases Option.some.inj he
     simp

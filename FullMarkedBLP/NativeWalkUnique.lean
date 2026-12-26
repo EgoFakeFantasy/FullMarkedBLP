@@ -24,7 +24,7 @@ theorem nativeSourcesFuel_unique {a : Pattern} {p fuel u : Nat} {xs : List Nat}
       next hp =>
         obtain ⟨tail, ht, he⟩ := Option.bind_eq_some_iff.mp h
         have hys : ∃ tail', nativeSourcesFuel a p other v = some tail' ∧ v :: tail' = ys := by
-          rw [if_pos hp] at hy
+          rw [ite_eq_left hp] at hy
           obtain ⟨tail', ht', he'⟩ := Option.bind_eq_some_iff.mp hy
           exact ⟨tail', ht', Option.some.inj he'⟩
         obtain ⟨tail', ht', he'⟩ := hys

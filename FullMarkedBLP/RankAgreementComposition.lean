@@ -44,7 +44,7 @@ theorem rankAgreement_intersections {lambda : Ordinal.{u}} (hl : Order.IsSuccLim
   by_cases hx : x ∈ (rankHierarchy delta).val
   · let x' := rankMember (rankHierarchy delta) x hx
     have result := rankAgreement_all_inputs hl limit agreement x' z (ZFSet.mem_vonNeumann.mp hx)
-    simpa only [ZFSet.mem_inter, hx, and_true] using result
+    simpa only [ZFSet.mem_inter, hx, and_true] using! result
   · simp only [ZFSet.mem_inter, hx, and_false]
 
 /-- Postcomposition transports weak agreement to the image of a limit

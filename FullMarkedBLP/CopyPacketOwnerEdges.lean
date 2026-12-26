@@ -16,7 +16,6 @@ theorem recorded_parallel_trace_image {lambda : Ordinal.{u}} {a : Pattern}
     (fun i => rankOrdinalAction (embedding i)) (fun i => i + k) word (by
       intro i hi
       obtain ⟨ss, member, width⟩ := records i hi
-      dsimp only
       rw [agree i ss member k width]) (theta x)
   exact reindex.symm.trans result
 

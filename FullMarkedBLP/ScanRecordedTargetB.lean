@@ -24,9 +24,9 @@ theorem scanReach_record_target_b {initial a : Pattern} {rec : Records} {cursor 
       exact ih hold (fun before history oldOwner reach hlt =>
         entrances before history oldOwner reach (by omega))
     by_cases hs : ss = []
-    · simp only [hs, List.isEmpty_nil, if_true] at hm
+    · simp only [hs, List.isEmpty_nil, ite_true] at hm
       exact keep hm
-    · simp only [List.isEmpty_iff, hs, if_false] at hm
+    · simp only [List.isEmpty_iff, hs, ite_false] at hm
       rcases List.mem_cons.mp hm with he | hold
       · obtain ⟨rfl, rfl⟩ := Prod.mk.inj he
         exact native_output_target_b (entrances before history terminal previous (by omega)) hn hk hkt

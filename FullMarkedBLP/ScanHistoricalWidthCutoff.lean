@@ -62,7 +62,7 @@ theorem scanRankReach_current_bounded_historical_certificates {lambda : Ordinal.
     have word := evalWord_reindex
       (fun i => (initialEmbedding i : RankDomain lambda → RankDomain lambda))
       (fun i => (embedding i : RankDomain lambda → RankDomain lambda)) phi xs.dropLast
-      (fun i _ => by dsimp only; rw [(holds i).2]) z
+      (fun i _ => by rw [(holds i).2]) z
     rw [word]
     exact hc x z hx hz
 

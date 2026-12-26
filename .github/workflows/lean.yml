@@ -12,15 +12,17 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 300
+    env:
+      LEAN_NUM_THREADS: "2"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
       - name: Reject proof gaps and project axioms
         run: |
           if git grep -n -E '\b(sorry|admit|unsafe|native_decide)\b|^[[:space:]]*(axiom|constant)[[:space:]]' -- '*.lean'; then
             exit 1
           fi
-      - uses: leanprover/lean-action@v1
+      - uses: leanprover/lean-action@50fcf42d2e460296f1a34b402e990d1b24f8b596
         with:
           auto-config: false
           build: true
@@ -31,3 +33,5 @@ jobs:
         run: |
           lake env lean Audit.lean > audit-ci.txt
           tail -n 1 audit-ci.txt
+      - name: Replay compiled modules and check exported theorems with Lean4Lean
+        run: python3 scripts/replay.py FullMarkedBLP

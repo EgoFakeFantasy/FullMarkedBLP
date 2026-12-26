@@ -38,7 +38,7 @@ theorem shortCopy_prefix_natural_certificate {lambda : Ordinal.{u}} (hl : Order.
     have words := evalWord_reindex
       (fun i => (embedding i : RankDomain lambda → RankDomain lambda))
       (fun i => (shortCopyEmbeddingValues hl embedding a.length p i : RankDomain lambda → RankDomain lambda))
-      id word (fun v hv => by dsimp only; rw [factors v hv]) z
+      id word (fun v hv => by rw [factors v hv]) z
     simp only [List.map_id] at words
     rw [words]
     exact certificate x z hx hz
@@ -82,7 +82,7 @@ theorem shortCopy_high_natural_certificate {lambda : Ordinal.{u}} (hl : Order.Is
   have words := evalWord_reindex
     (fun i => (rankApply hl (embedding n) (embedding i) : RankDomain lambda → RankDomain lambda))
     (fun i => (shortCopyEmbeddingValues hl embedding n p i : RankDomain lambda → RankDomain lambda))
-    (fun v => v + (n - p)) word (fun v hv => by dsimp only; rw [factors v hv]) z
+    (fun v => v + (n - p)) word (fun v hv => by rw [factors v hv]) z
   rw [words]
   exact appliedCertificate x z hx hz
 

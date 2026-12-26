@@ -46,7 +46,7 @@ theorem completeFrozenMarks_b_update {lambda : Ordinal.{u}} {a : Pattern}
     obtain ⟨w, hw⟩ := fromRight_exists (xs := out.core) (k := 2) (by decide) ho.2.1
     have eq := frozen_fold_b_eq_of_marks_lt_b row.marks earlier events hr atOut
       (h.valid r row hr) ho hb hw
-    simpa only [mem, ite_false, Nat.add_zero, eq] using hw
+    simpa only [mem, ite_false, Nat.add_zero, eq] using! hw
 
 end FullMarkedBLP
 

@@ -3,7 +3,8 @@ import FullMarkedBLP.RankIntersectionPreservation
 
 namespace FullMarkedBLP
 
-abbrev RankClass (lambda : Ordinal.{u}) := Set (RankDomain lambda)
+/-- External classes are arbitrary predicates on the rank domain. -/
+abbrev RankClass (lambda : Ordinal.{u}) := RankDomain lambda → Prop
 
 /-- Restrict an arbitrary external class to an actual set in the rank domain. -/
 noncomputable def rankClassRestriction {lambda : Ordinal.{u}} (a : RankClass lambda)
@@ -30,7 +31,7 @@ theorem rankClassRestriction_subset {lambda : Ordinal.{u}} (a : RankClass lambda
   exact (ZFSet.mem_sep.mp hx).1
 
 theorem rankClassRestriction_mono {lambda : Ordinal.{u}} {a b : RankClass lambda}
-    {x y : RankDomain lambda} (classes : a ⊆ b) (domains : x.val ⊆ y.val) :
+    {x y : RankDomain lambda} (classes : ∀ ⦃x⦄, a x → b x) (domains : x.val ⊆ y.val) :
     (rankClassRestriction a x).val ⊆ (rankClassRestriction b y).val := by
   intro z hz
   let z' := rankMember (rankClassRestriction a x) z hz
@@ -56,7 +57,8 @@ theorem rankClassImage_iff_hierarchy {lambda : Ordinal.{u}} (j : RankElementaryE
     exact ⟨rankHierarchy alpha, member⟩
 
 theorem rankClassImage_mono {lambda : Ordinal.{u}} (j : RankElementaryEmbedding lambda)
-    {a b : RankClass lambda} (included : a ⊆ b) : rankClassImage j a ⊆ rankClassImage j b := by
+    {a b : RankClass lambda} (included : ∀ ⦃x⦄, a x → b x) :
+    ∀ ⦃x⦄, rankClassImage j a x → rankClassImage j b x := by
   rintro x ⟨domain, member⟩
   exact ⟨domain, (rankElementary_subset_iff j _ _).mpr
     (rankClassRestriction_mono included (fun _ h => h)) member⟩

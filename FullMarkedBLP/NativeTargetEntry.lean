@@ -32,7 +32,7 @@ theorem nativeSourcesFuel_target_segment_exact_length {a : Pattern}
   by_cases ht : 0 < top
   · have hb : (rowAt a (base + top + 1)).bind Row.b = some (base + top) := by
       have hh := chain (top + 1) (by omega) (Nat.le_refl _)
-      simpa only [Nat.add_assoc, Nat.add_sub_cancel] using hh
+      simpa only [← Nat.add_assoc, Nat.add_sub_cancel] using hh
     have entered := nativeSourcesFuel_target_entry h hb ht
     have lower := nativeSourcesFuel_target_segment_length h (Nat.le_refl _) entered
       (fun j hj hjt => chain j hj (by omega))

@@ -23,7 +23,7 @@ theorem rowAt_reconstruct {a : Pattern} {r : Nat} {row : Row}
   have hh : a[r - 1]? = some row := by simpa [rowAt, Nat.ne_of_gt hb.1] using hr
   obtain ⟨hi, he⟩ := List.getElem?_eq_some_iff.mp hh
   have hs := List.set_getElem_self hi
-  rw [he, List.set_eq_take_append_cons_drop, if_pos hi] at hs
+  rw [he, List.set_eq_take_append_cons_drop, ite_eq_left hi] at hs
   have hn : r - 1 + 1 = r := by omega
   simpa [hn, List.append_assoc] using hs
 

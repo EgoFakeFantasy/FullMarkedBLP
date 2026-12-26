@@ -18,8 +18,8 @@ theorem scanReach_processed_index_origin {initial a : Pattern} {rec : Records} {
         left
         refine ⟨base, ss, ?_, lo, hi⟩
         by_cases noSources : sources = []
-        · simpa only [noSources, List.isEmpty_nil, if_true] using member
-        · simp only [List.isEmpty_iff, noSources, if_false]
+        · simpa only [noSources, List.isEmpty_nil, ite_true] using member
+        · simp only [List.isEmpty_iff, noSources, ite_false]
           exact List.mem_cons_of_mem _ member
       · obtain ⟨input, output, oldHistory, oldReach, emptyBirth, unchanged⟩ := empty
         exact Or.inr ⟨input, output, oldHistory, oldReach, emptyBirth,
@@ -31,6 +31,6 @@ theorem scanReach_processed_index_origin {initial a : Pattern} {rec : Records} {
         exact ⟨before, after, history, prior, by simpa only [noSources] using birth, rfl⟩
       · left
         refine ⟨owner, sources, ?_, by omega, by omega⟩
-        simp only [List.isEmpty_iff, noSources, if_false, List.mem_cons, true_or]
+        simp only [List.isEmpty_iff, noSources, ite_false, List.mem_cons, true_or]
 
 end FullMarkedBLP

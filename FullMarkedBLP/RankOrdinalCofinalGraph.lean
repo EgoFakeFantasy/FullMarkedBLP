@@ -7,7 +7,7 @@ the corresponding von Neumann sets, using the rank of each ordinal member. -/
 noncomputable def zfOrdinalFunction {alpha beta : Ordinal.{u}}
     (f : Set.Iio alpha → Set.Iio beta) : alpha.toZFSet → beta.toZFSet :=
   fun a => ⟨(f ⟨a.val.rank, by
-    simpa only [Ordinal.rank_toZFSet] using ZFSet.rank_lt_of_mem a.property⟩).val.toZFSet,
+    simpa only [Ordinal.rank_toZFSet] using! ZFSet.rank_lt_of_mem a.property⟩).val.toZFSet,
       Ordinal.toZFSet_mem_toZFSet_iff.mpr (f _).property⟩
 
 theorem zfOrdinalFunction_apply {alpha beta : Ordinal.{u}}

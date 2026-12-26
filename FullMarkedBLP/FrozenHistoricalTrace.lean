@@ -33,7 +33,7 @@ theorem frozen_fold_preserves_historical_trace {lambda : Ordinal.{u}} {a : Patte
     apply ih _ preserved
     intro processed next suffix he
     have event := events (y :: processed) next suffix (by simp only [List.cons_append, he])
-    simpa only [List.foldl_cons] using event
+    simpa only [List.foldl_cons] using! event
 
 end FullMarkedBLP
 

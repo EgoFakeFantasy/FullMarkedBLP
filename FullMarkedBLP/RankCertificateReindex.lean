@@ -36,7 +36,7 @@ theorem rankCertificate_reindex {lambda : Ordinal.{u}}
   have he := evalWord_reindex
     (fun i => (oldEmbedding i : RankDomain lambda → RankDomain lambda))
     (fun i => (newEmbedding i : RankDomain lambda → RankDomain lambda)) phi word
-    (fun v hv => by dsimp only; rw [factors v hv]) z
+    (fun v hv => by rw [factors v hv]) z
   rw [he]
   exact certificate x z (lt_of_lt_of_le hx hd) (lt_of_lt_of_le hz hd)
 

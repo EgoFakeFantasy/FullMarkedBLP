@@ -15,7 +15,7 @@ theorem native_preserves_historical_agreement {lambda delta : Ordinal.{u}}
   have he := evalWord_reindex
     (fun i => (embedding i : RankDomain lambda → RankDomain lambda))
     (fun i => (nativeEmbeddingValues embedding r t i : RankDomain lambda → RankDomain lambda))
-    (shiftAfter r t) word (fun i _ => by dsimp only; rw [nativeEmbeddingValues_old]) z
+    (shiftAfter r t) word (fun i _ => by rw [nativeEmbeddingValues_old]) z
   rw [he]
   exact hc x z hx hz
 

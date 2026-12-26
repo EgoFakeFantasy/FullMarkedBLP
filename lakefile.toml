@@ -1,5 +1,7 @@
 name = "fullMarkedBLP"
 version = "0.1.0"
+# Keep the existing whole-file visibility when importing modular Mathlib files.
+allowNonModules = true
 defaultTargets = ["FullMarkedBLP"]
 
 [[lean_lib]]
@@ -8,4 +10,4 @@ name = "FullMarkedBLP"
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "v4.30.0"
+rev = "v4.37.1"

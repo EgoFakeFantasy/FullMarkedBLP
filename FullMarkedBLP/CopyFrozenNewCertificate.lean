@@ -76,7 +76,7 @@ theorem shortCopy_frozen_new_certificate {lambda : Ordinal.{u}} {parent copied a
     have reindex := evalWord_reindex
       (fun i => (initialEmbedding i : RankDomain lambda → RankDomain lambda))
       (fun i => (embedding i : RankDomain lambda → RankDomain lambda)) phi xs.dropLast
-      (fun i _ => by dsimp only; rw [(holds i).2]) w
+      (fun i _ => by rw [(holds i).2]) w
     rw [reindex] at result
     exact result
   have nonempty : xs.dropLast ≠ [] := by

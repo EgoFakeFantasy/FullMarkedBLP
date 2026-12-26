@@ -31,7 +31,7 @@ theorem completionEvent_b_update {lambda : Ordinal.{u}} {a : Pattern}
       have le : y ≤ v := core_entry_le_b (event.1.valid r row hr) hb
         (List.mem_of_getElem? hy) (by omega)
       have eq := completionEvent_b_eq_of_mark_lt_b event hr hout ho hb hw (by omega)
-      simpa only [he, ite_false, Nat.add_zero, eq] using hw
+      simpa only [he, ite_false, Nat.add_zero, eq] using! hw
 
 end FullMarkedBLP
 

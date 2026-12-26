@@ -46,7 +46,7 @@ theorem shortCopy_row_origin {a b : Pattern} {last copied : Row} {p e target : N
   have index : target - 1 - a.dropLast.length = target - a.length := by simp; omega
   have atBlock : block[target - a.length]? = some copied := by
     rw [result] at targetAt
-    simpa only [rowAt, if_neg (by omega : target ≠ 0),
+    simpa only [rowAt, ite_eq_right (by omega : target ≠ 0),
       List.getElem?_append_right (by simp; omega : a.dropLast.length ≤ target - 1), index] using targetAt
   obtain ⟨source, sourceAt, rowCopy⟩ := (option_mapM_forall2 blockEq).at atBlock
   obtain ⟨bound, value⟩ := List.getElem?_eq_some_iff.mp sourceAt

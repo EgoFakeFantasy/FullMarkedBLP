@@ -50,7 +50,7 @@ theorem scanRankReach_frozen_historical_coverage {lambda : Ordinal.{u}} {initial
   rw [evalWord_reindex
     (fun v => rankOrdinalAction (initialEmbedding v))
     (fun v => rankOrdinalAction (embedding v)) phi front
-    (fun v _ => by dsimp only; rw [(holds v).2])]
+    (fun v _ => by rw [(holds v).2])]
   exact terminal_packet_below_natural_cutoff initialEmbedding initialTheta front i target cutoff
 
 end FullMarkedBLP

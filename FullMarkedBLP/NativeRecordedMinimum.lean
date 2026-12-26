@@ -70,7 +70,7 @@ theorem terminal_factor_mem {xs : List Nat} {terminal : Nat}
   split at h
   next hb =>
     have hg : xs.dropLast[xs.length - 2]? = some terminal := by
-      simpa only [List.dropLast_eq_take, List.getElem?_take, if_pos (show xs.length - 2 < xs.length - 1 by omega)] using h
+      simpa only [List.dropLast_eq_take, List.getElem?_take, ite_eq_left (show xs.length - 2 < xs.length - 1 by omega)] using h
     exact List.mem_of_getElem? hg
   next => simp at h
 

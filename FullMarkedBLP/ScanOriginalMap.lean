@@ -41,7 +41,7 @@ theorem scanRankReach_entry_certificates {lambda : Ordinal.{u}} {initial a : Pat
   have he := evalWord_reindex
     (fun i => (initialEmbedding i : RankDomain lambda → RankDomain lambda))
     (fun i => (embedding i : RankDomain lambda → RankDomain lambda)) phi word
-    (fun i _ => by dsimp only; rw [(holds i).2]) z
+    (fun i _ => by rw [(holds i).2]) z
   rw [he]
   exact hc x z hx hz
 

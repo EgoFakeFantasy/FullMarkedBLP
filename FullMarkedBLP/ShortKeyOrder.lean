@@ -110,7 +110,7 @@ theorem Row.shortKey_head {row : Row} {owner : Nat} (valid : row.CoreValid owner
     row.shortKey.head? = some owner := by
   have bound := Row.step_lt_length valid.2.2.2
   simp only [Row.shortKey, List.head?_append, List.head?_reverse, List.getLast?_drop,
-    show ¬row.core.length ≤ row.step by omega, if_false, valid.2.2.1]
+    show ¬row.core.length ≤ row.step by omega, ite_false, valid.2.2.1]
   rfl
 
 theorem Row.shortKey_two_high {row : Row} {owner anchor : Nat}
@@ -163,7 +163,7 @@ theorem cut_shortKey_lt {a b : Pattern} (h : cut a = some b) :
     | nil => simp at hn
     | append_singleton a row ih =>
       simp only [List.dropLast_concat, shortKey, List.map_append, List.map_cons, List.map_nil]
-      simpa only [List.append_nil] using
+      simpa only [List.append_nil] using!
         List.Lex.append_left (fun x y : List Nat => x < y)
           (show List.Lex (· < ·) [] [row.shortKey] from .nil) (a.map Row.shortKey)
   next => simp at h

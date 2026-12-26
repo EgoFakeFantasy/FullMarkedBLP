@@ -16,7 +16,7 @@ theorem nativeSources_empty_local_sat {a : Pattern} {r : Nat} {row : Row}
     unfold nativeSources at h
     rw [hr] at h
     dsimp only [Bind.bind, Option.bind] at h
-    rw [if_neg (by omega), hp] at h
+    rw [ite_eq_right (by omega), hp] at h
     dsimp only [Bind.bind, Option.bind] at h
     rw [he] at h
     exact h
